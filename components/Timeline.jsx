@@ -6,7 +6,8 @@
  * with company / title / body. Clean. Confident. No glow dots.
  */
 
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 
 const entries = [
   {
@@ -45,6 +46,13 @@ const rise = {
 }
 
 export default function Timeline() {
+  const registerRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: registerRef,
+    offset: ['start 0.75', 'end 0.4'],
+  })
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1])
+
   return (
     <section
       id="timeline"
@@ -82,7 +90,21 @@ export default function Timeline() {
         <hr className="rule" style={{ marginBottom: '32px' }} />
 
         {/* CV register */}
-        <div>
+        <div ref={registerRef} style={{ position: 'relative' }}>
+          <motion.div
+            aria-hidden
+            className="cv-spine"
+            style={{
+              position: 'absolute',
+              left: '-28px',
+              top: 0,
+              bottom: 0,
+              width: '1px',
+              background: 'var(--gold)',
+              transformOrigin: 'top center',
+              scaleY: lineScale,
+            }}
+          />
           {entries.map((entry, i) => (
             <motion.article
               key={entry.company}

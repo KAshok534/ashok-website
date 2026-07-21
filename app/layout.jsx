@@ -2,6 +2,9 @@ import './globals.css'
 import { Fraunces, Inter_Tight, JetBrains_Mono } from 'next/font/google'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import ScrollProgress from '@/components/ScrollProgress'
+import CursorDot from '@/components/CursorDot'
+import MotionProvider from '@/components/MotionProvider'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
@@ -97,9 +100,13 @@ export default function RootLayout({ children }) {
       className={`${fraunces.variable} ${interTight.variable} ${jetbrains.variable}`}
     >
       <body>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <MotionProvider>
+          <ScrollProgress />
+          <CursorDot />
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </MotionProvider>
         <Analytics />
         <SpeedInsights />
       </body>

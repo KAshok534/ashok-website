@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import { motion } from 'framer-motion'
 
 const navLinks = [
   { num: '01', label: 'About',     href: '#about' },
@@ -16,6 +17,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeHref, setActiveHref] = useState('#about')
   const pathname = usePathname()
   const router = useRouter()
 
@@ -24,6 +26,25 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Scroll-spy — highlights the nav item for the section currently in view.
+  useEffect(() => {
+    if (pathname !== '/') return
+    const ids = navLinks.filter((l) => !l.external).map((l) => l.href.replace('#', ''))
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean)
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveHref(`#${entry.target.id}`)
+        })
+      },
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+    )
+    sections.forEach((s) => observer.observe(s))
+    return () => observer.disconnect()
+  }, [pathname])
 
   const handleAnchor = (e, href) => {
     e.preventDefault()
@@ -120,25 +141,43 @@ export default function Navbar() {
               padding: 0,
             }}
           >
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                {link.external ? (
-                  <Link href={link.href} className="nav-link">
-                    <span className="nav-num">{link.num}</span>
-                    <span>{link.label}</span>
-                  </Link>
-                ) : (
-                  <a
-                    href={link.href}
-                    onClick={(e) => handleAnchor(e, link.href)}
-                    className="nav-link"
-                  >
-                    <span className="nav-num">{link.num}</span>
-                    <span>{link.label}</span>
-                  </a>
-                )}
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = !link.external && pathname === '/' && activeHref === link.href
+              return (
+                <li key={link.label} style={{ position: 'relative' }}>
+                  {link.external ? (
+                    <Link href={link.href} className="nav-link">
+                      <span className="nav-num">{link.num}</span>
+                      <span>{link.label}</span>
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      onClick={(e) => handleAnchor(e, link.href)}
+                      className="nav-link"
+                      style={{ color: isActive ? 'var(--gold)' : undefined }}
+                    >
+                      <span className="nav-num" style={{ color: isActive ? 'var(--gold)' : undefined }}>{link.num}</span>
+                      <span>{link.label}</span>
+                    </a>
+                  )}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      style={{
+                        position: 'absolute',
+                        left: 0,
+                        right: 0,
+                        bottom: -1,
+                        height: '1px',
+                        background: 'var(--gold)',
+                      }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                </li>
+              )
+            })}
           </ul>
 
           {/* Hamburger */}

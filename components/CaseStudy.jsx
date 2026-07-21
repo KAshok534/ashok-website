@@ -7,6 +7,7 @@
  */
 
 import { motion } from 'framer-motion'
+import CountUp from './CountUp'
 
 const techTags = [
   'Azure AKS',
@@ -131,7 +132,7 @@ export default function CaseStudy() {
                 lineHeight: 1.6,
               }}
             >
-              15+ enterprise clients
+              <CountUp value="15+" /> enterprise clients
               <br />
               US · India · Australia
             </div>

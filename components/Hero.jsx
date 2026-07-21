@@ -7,7 +7,10 @@
  * One opening reveal — staggered, then everything settles.
  */
 
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import CountUp from './CountUp'
+import MagneticButton from './MagneticButton'
 
 const stats = [
   { value: '13+', label: 'Years in practice' },
@@ -29,6 +32,15 @@ const drawRule = {
 }
 
 export default function Hero() {
+  const sectionRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+  const auroraY = useTransform(scrollYProgress, [0, 1], ['0%', '35%'])
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '12%'])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.3])
+
   const scrollTo = (id) => {
     const el = document.querySelector(id)
     if (!el) return
@@ -39,6 +51,7 @@ export default function Hero() {
   return (
     <section
       id="home"
+      ref={sectionRef}
       style={{
         position: 'relative',
         minHeight: '100vh',
@@ -47,8 +60,8 @@ export default function Hero() {
         overflow: 'hidden',
       }}
     >
-      {/* Soft warm aurora — barely there, replaces particle canvas */}
-      <div
+      {/* Soft warm aurora — barely there, replaces particle canvas. Drifts on scroll. */}
+      <motion.div
         aria-hidden
         style={{
           position: 'absolute',
@@ -59,6 +72,7 @@ export default function Hero() {
           background: 'radial-gradient(ellipse at center, rgba(201,168,106,0.07), transparent 60%)',
           filter: 'blur(40px)',
           pointerEvents: 'none',
+          y: auroraY,
         }}
       />
 
@@ -74,6 +88,8 @@ export default function Hero() {
           gridTemplateColumns: '180px 1fr',
           gap: '48px',
           alignItems: 'start',
+          y: contentY,
+          opacity: contentOpacity,
         }}
         className="hero-grid"
       >
@@ -173,10 +189,12 @@ export default function Hero() {
 
           {/* CTAs — ghost & primary, not solid blocks */}
           <motion.div variants={rise} style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', marginBottom: '90px' }}>
-            <button onClick={() => scrollTo('#work')} className="btn-primary">
-              <span>Read the work</span>
-              <span className="arrow">→</span>
-            </button>
+            <MagneticButton>
+              <button onClick={() => scrollTo('#work')} className="btn-primary">
+                <span>Read the work</span>
+                <span className="arrow">→</span>
+              </button>
+            </MagneticButton>
             <button onClick={() => scrollTo('#contact')} className="btn-ghost">
               <span>· Begin a conversation</span>
             </button>
@@ -220,7 +238,7 @@ export default function Hero() {
                     letterSpacing: '-0.02em',
                   }}
                 >
-                  {s.value}
+                  <CountUp value={s.value} delay={0.3 + i * 0.1} />
                 </dd>
                 <dd
                   style={{

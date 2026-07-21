@@ -114,6 +114,7 @@ export default function Services() {
             >
               {/* Numeral */}
               <div
+                className="service-num"
                 style={{
                   fontFamily: 'var(--display)',
                   fontSize: 'clamp(2.6rem, 5vw, 4rem)',
@@ -122,6 +123,7 @@ export default function Services() {
                   lineHeight: 1,
                   letterSpacing: '-0.04em',
                   fontVariationSettings: '"opsz" 144, "SOFT" 30',
+                  display: 'inline-block',
                 }}
               >
                 {svc.number}

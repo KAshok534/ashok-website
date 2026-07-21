@@ -8,6 +8,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import MagneticButton from './MagneticButton'
 
 const contactInfo = [
   { label: 'Correspondence', value: 'ashok@ashokkunchala.com', href: 'mailto:ashok@ashokkunchala.com' },
@@ -179,13 +180,43 @@ export default function Contact() {
           {/* Form */}
           <motion.div variants={rise}>
             {status === 'sent' ? (
-              <div
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
                 style={{
                   padding: '48px 40px',
                   border: '1px solid var(--rule-strong)',
                   textAlign: 'left',
                 }}
               >
+                <svg
+                  width="36"
+                  height="36"
+                  viewBox="0 0 36 36"
+                  fill="none"
+                  style={{ marginBottom: '18px' }}
+                  aria-hidden
+                >
+                  <motion.circle
+                    cx="18" cy="18" r="16.5"
+                    stroke="var(--gold)"
+                    strokeWidth="1"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.7, ease: [0.7, 0, 0.3, 1] }}
+                  />
+                  <motion.path
+                    d="M11 18.5L15.5 23L25 12.5"
+                    stroke="var(--gold)"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1], delay: 0.55 }}
+                  />
+                </svg>
                 <div
                   className="eyebrow"
                   style={{ color: 'var(--gold)', marginBottom: '14px' }}
@@ -210,7 +241,7 @@ export default function Contact() {
                   Thanks for reaching out. I&rsquo;ll get back to you within twenty-four
                   hours, typically sooner.
                 </p>
-              </div>
+              </motion.div>
             ) : (
               <form
                 onSubmit={handleSubmit}
@@ -309,18 +340,20 @@ export default function Contact() {
                 )}
 
                 <div style={{ marginTop: '12px' }}>
-                  <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    className="btn-primary"
-                    style={{
-                      opacity: status === 'sending' ? 0.5 : 1,
-                      cursor: status === 'sending' ? 'not-allowed' : 'pointer',
-                    }}
-                  >
-                    <span>{status === 'sending' ? 'Sending…' : 'Send message'}</span>
-                    <span className="arrow">→</span>
-                  </button>
+                  <MagneticButton pull={status === 'sending' ? 0 : 0.2}>
+                    <button
+                      type="submit"
+                      disabled={status === 'sending'}
+                      className="btn-primary"
+                      style={{
+                        opacity: status === 'sending' ? 0.5 : 1,
+                        cursor: status === 'sending' ? 'not-allowed' : 'pointer',
+                      }}
+                    >
+                      <span>{status === 'sending' ? 'Sending…' : 'Send message'}</span>
+                      <span className="arrow">→</span>
+                    </button>
+                  </MagneticButton>
                 </div>
               </form>
             )}

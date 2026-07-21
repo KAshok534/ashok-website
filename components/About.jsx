@@ -7,7 +7,8 @@
  * Lede sits at top in italic display serif.
  */
 
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import Image from 'next/image'
 
 const stagger = {
@@ -17,8 +18,19 @@ const rise = {
   hidden:  { opacity: 0, y: 18 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.2, 0.8, 0.2, 1] } },
 }
+const curtain = {
+  hidden:  { clipPath: 'inset(0 0 0 100%)' },
+  visible: { clipPath: 'inset(0 0 0 0%)', transition: { duration: 1.1, ease: [0.7, 0, 0.3, 1] } },
+}
 
 export default function About() {
+  const portraitRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: portraitRef,
+    offset: ['start end', 'end start'],
+  })
+  const portraitY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
+
   return (
     <section
       id="about"
@@ -77,20 +89,26 @@ export default function About() {
                 padding: '14px',
               }}
             >
-              <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
-                <Image
-                  src="/assets/ashok.png"
-                  alt="Ashok Kumar Kunchala — Head of Technology at Anvesa"
-                  fill
-                  style={{
-                    objectFit: 'cover',
-                    objectPosition: 'center 23%',
-                    filter: 'grayscale(0.18) contrast(1.02) saturate(0.85)',
-                  }}
-                  sizes="(max-width: 860px) 90vw, 380px"
-                  priority
-                />
-              </div>
+              <motion.div
+                ref={portraitRef}
+                variants={curtain}
+                style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}
+              >
+                <motion.div style={{ position: 'absolute', inset: '-6%', y: portraitY }}>
+                  <Image
+                    src="/assets/ashok.png"
+                    alt="Ashok Kumar Kunchala — Head of Technology at Anvesa"
+                    fill
+                    style={{
+                      objectFit: 'cover',
+                      objectPosition: 'center 23%',
+                      filter: 'grayscale(0.18) contrast(1.02) saturate(0.85)',
+                    }}
+                    sizes="(max-width: 860px) 90vw, 380px"
+                    priority
+                  />
+                </motion.div>
+              </motion.div>
             </div>
 
             {/* Caption — like magazine credits */}
