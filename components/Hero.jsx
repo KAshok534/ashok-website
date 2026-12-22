@@ -22,7 +22,7 @@ export default function Hero() {
         </h1>
         <motion.div className="hero__foot" style={{ opacity: footFade, visibility: footShow }}>
           <p className="lead">
-            I build enterprise AI that holds up in production. Head of Technology at Anvesa.
+            I architect, lead and ship enterprise AI that runs in production. Head of Technology at Anvesa.
           </p>
           <div className="actions">
             <a href="#work" className="button">See what I built</a>

@@ -8,18 +8,19 @@ export default function About() {
           <h2 className="display">Most people talk about AI. I run it in production.</h2>
           <div className="about__copy body">
             <p className="lead">
-              Over 13 years I&rsquo;ve gone from writing my first .NET code at Cognizant to leading
-              technology at Anvesa, an AI-native eDiscovery platform on Azure that serves 15+
-              enterprise clients across the US, India and Australia.
+              In 13 years I&rsquo;ve gone from risk systems for American Express, at Cognizant, to
+              legal tech. In 2017 I joined as a founding engineer on what became Anvesa, an AI-native
+              eDiscovery platform. Today I&rsquo;m its Head of Technology.
             </p>
             <p>
-              The path wasn&rsquo;t linear. It was a decade of hard architectural decisions,
-              rebuilding systems under pressure, learning to lead cross-functional teams, and
-              finding out what it takes to ship intelligent products that work outside a demo.
+              I lead 15+ people across engineering, data science, QA and front end. I shape product
+              and technology strategy at board level, and I own the technology budget and vendor
+              contracts.
             </p>
             <p>
-              Today that means agentic AI, retrieval and LLM workflows that people use every day.
-              I care about unit economics, reliability, and building things that last.
+              I still design and ship alongside the team. That means agents that check each
+              other&rsquo;s output, evaluation sets that show whether answers are grounded, and model
+              costs kept under control.
             </p>
           </div>
         </div>

@@ -8,19 +8,19 @@ const areas = [
   {
     name: 'Intelligence',
     title: 'Systems that reason',
-    skills: ['Agentic AI systems', 'RAG architecture', 'Large language models', 'Azure OpenAI', 'Enterprise AI systems'],
+    skills: ['Agentic and multi-agent systems', 'RAG architecture', 'Evaluation and grounding', 'Claude and Azure OpenAI', 'NLP and deep learning'],
     from: 0, to: 0.32, jump: 0.02,
   },
   {
     name: 'Infrastructure',
     title: 'Clouds that stay up',
-    skills: ['Azure Kubernetes Service', 'Cloud-native architecture', 'Docker and Kubernetes', 'Bicep infrastructure as code', 'Cloud cost optimisation'],
+    skills: ['Azure and Kubernetes', 'Cloud-native architecture', 'Cloud security', 'Bicep and Terraform', 'Cloud cost optimisation'],
     from: 0.36, to: 0.68, jump: 0.5,
   },
   {
     name: 'Engineering',
     title: 'Teams that ship',
-    skills: ['.NET Core and C#', 'Angular', 'SQL Server', 'Product engineering', 'Engineering leadership'],
+    skills: ['.NET, C# and Python', 'Angular and React', 'SQL Server and Elasticsearch', 'Hiring and coaching', 'Budget, vendors and delivery'],
     from: 0.72, to: 1, jump: 0.9,
   },
 ]

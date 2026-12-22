@@ -26,9 +26,20 @@ Repo: https://github.com/KAshok534/ashok-website
 - **Clients:** 15+ enterprise clients across US, India, Australia
 
 ### Career
-- **2014–2017:** Cognizant Technology Solutions — Batch Topper, worked on American Express Global Decision Engine (Mainframe to .NET migration), awarded for delivery quality
-- **2017–2024:** Aureus Tech Systems — joined as Senior Software Engineer, built Anvesa from zero, grew to Head of Technology. Led through Aureus → Happiest Minds acquisition
-- **2024–Present:** Anvesa (Independent Entity) — Head of Technology, board-level contributor
+Anvesa has been one product since 2017. Only the company name around it changed,
+so tell it as one story. Use years, not months.
+- **2014–2017:** Cognizant, on American Express's Global Decision Engine (risk platform). First in an academy batch of about 1,000
+- **2017–2019:** Aureus Tech Systems, Senior Software Engineer: founding engineer on Anvesa
+- **2019–2020:** Technical Lead (start date approximate)
+- **2020–2024:** Manager, Product Engineering. Led the platform through the acquisition by Happiest Minds
+- **2024–Present:** Anvesa as its own company, Head of Technology, board-level contributor
+
+### Content rules from Ashok
+- Position him as a technology leader and product architect, not a developer
+- Never name Anvesa's clients or share case details, code or screenshots
+- Say "up to 70%" less review time, always with "up to". Never use the old 50% figure
+- Show him drafts, publish only after he approves
+- Add nothing about certifications or search and indexing results until he confirms the wording
 
 ### Tech Stack / Expertise
 Azure AKS, .NET Core, Angular, RAG Architecture, Agentic AI, LLM, Azure OpenAI, Docker, Kubernetes, Bicep IaC, SQL Server, Cloud-Native Architecture, Product Engineering, Engineering Leadership
@@ -62,7 +73,8 @@ ashok-website/
 │   ├── Timeline.jsx          # Career: vertical scroll moves it sideways
 │   ├── CaseStudy.jsx         # Anvesa: pile, scan and mark, connect, then facts
 │   ├── Expertise.jsx         # Three skill areas, one 3D structure each
-│   ├── Services.jsx          # Three services. NO pricing shown
+│   ├── Cases.jsx             # Two case studies in general terms
+│   ├── Services.jsx          # Four services. NO pricing shown
 │   ├── BlogPreview.jsx       # Latest posts on the home page
 │   ├── PostCard.jsx          # Shared post row (home + journal)
 │   ├── Contact.jsx           # Formspree form drawn as a sheet of paper
@@ -114,7 +126,7 @@ buttons, italic accent words, monospace, rounded cards, glass blur.
 - `World.jsx` loads `createWorld.js` after the page is readable.
 - The **storyboard** in `createWorld.js` ties a formation and camera to the
   measured position of each section, so changing text length is safe. Section
-  ids (`about`, `timeline`, `work`, `work-detail`, `expertise`, `services`,
+  ids (`about`, `timeline`, `work`, `work-detail`, `expertise`, `cases`,
   `contact`) are required: if one is missing, the scene stays on chapter one.
 - Formations blend in order (0 to 7). To add a chapter, add it in
   `formations.js` in story order and give it key frames.

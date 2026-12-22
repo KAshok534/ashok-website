@@ -3,24 +3,37 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
+// 2017 onwards is one product. Only the company name around it changed.
 const jobs = [
   {
     year: '2014',
-    company: 'Cognizant',
-    role: 'Programmer Analyst, then Associate',
-    body: 'Started as Batch Topper at the Cognizant Learning Academy. Worked on the American Express Global Decision Engine, leading mainframe-to-.NET migration work for the US, EMEA, APAC and other markets. Awarded for delivery quality.',
+    title: 'American Express risk systems',
+    role: 'Programmer Analyst, then Associate, at Cognizant',
+    body: 'Finished first in an academy batch of about 1,000. Worked on the Global Decision Engine, a risk platform used across the US, EMEA and APAC, and carried my part of its move from mainframe to .NET single-handedly.',
   },
   {
     year: '2017',
-    company: 'Aureus Tech Systems',
-    role: 'Senior Software Engineer, then Head of Technology',
-    body: 'Joined as founding engineer on what became Anvesa and built the platform from scratch across the full stack. Grew into leading architecture, R&D, QA and production support, and took the platform through the acquisition by Happiest Minds.',
+    title: 'Founding engineer on Anvesa',
+    role: 'Senior Software Engineer at Aureus Tech Systems',
+    body: 'Went from a blank page through beta to the first paying customers. Built core modules across .NET, Angular, SQL Server and Azure, and started the machine learning research.',
+  },
+  {
+    year: '2019',
+    title: 'Two halves, one product',
+    role: 'Technical Lead at Aureus Tech Systems',
+    body: 'Brought document processing and document review together into a single product on Azure. Set the coding standards, code reviews and delivery pipelines, and guided R&D in search and deep learning.',
+  },
+  {
+    year: '2020',
+    title: 'One team, 15+ clients',
+    role: 'Manager, Product Engineering, at Aureus Tech Systems',
+    body: 'Hired, coached and led engineering, QA, design, data science and support as one team. Scaled the platform to 15+ enterprise clients, cut its Azure bill by over 80%, and led it through the acquisition by Happiest Minds.',
   },
   {
     year: '2024',
-    company: 'Anvesa',
+    title: 'Anvesa, a company of its own',
     role: 'Head of Technology',
-    body: 'Anvesa became an independent company. I lead AI innovation and product strategy for 15+ enterprise clients, designing the retrieval, agentic AI and Azure systems that run in production every day.',
+    body: 'I own technology end to end, from architecture and R&D to budget and vendors, and shape strategy at board level. Led the move from classic machine learning to retrieval and AI agents in live enterprise use.',
   },
 ]
 
@@ -55,7 +68,7 @@ export default function Timeline() {
           {jobs.map((job) => (
             <article key={job.year} className="job">
               <span className="job__year">{job.year}</span>
-              <h3>{job.company}</h3>
+              <h3>{job.title}</h3>
               <p className="job__role">{job.role}</p>
               <p className="job__body">{job.body}</p>
             </article>

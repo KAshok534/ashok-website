@@ -37,8 +37,8 @@ export default function CaseStudy() {
         <div className="wrap">
           <div className="work__card">
             <p className="lead">
-              Zero to production over seven years. Today Anvesa processes millions of documents a day
-              for enterprise clients on three continents.
+              Over nine years on one product, from the first line of code. Today Anvesa processes millions
+              of documents a day for clients in the US, India and Australia.
             </p>
             <p>
               I architected the distributed systems on Azure Kubernetes, the RAG pipelines and the
@@ -46,12 +46,13 @@ export default function CaseStudy() {
               product strategy on top.
             </p>
             <dl className="facts">
+              <div><dt>less review time than legacy eDiscovery workflows</dt><dd>Up to 70%</dd></div>
+              <div><dt>cut from the production Azure bill</dt><dd>Over 80%</dd></div>
               <div><dt>enterprise clients</dt><dd>15+</dd></div>
-              <div><dt>continents</dt><dd>3</dd></div>
-              <div><dt>in the making since</dt><dd>2017</dd></div>
+              <div><dt>people on the team I lead</dt><dd>15+</dd></div>
             </dl>
             <p className="stack quiet">
-              Built with Azure Kubernetes Service, Azure OpenAI, .NET Core, Angular and SQL Server.
+              Built with Azure Kubernetes Service, Claude, Azure OpenAI, .NET, Python, Angular and SQL Server.
             </p>
           </div>
         </div>

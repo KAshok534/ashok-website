@@ -6,12 +6,17 @@ const services = [
   },
   {
     title: 'Fix one that’s already running',
-    body: 'I find the performance bottlenecks, cost overruns and reliability gaps, and take a system from working in a demo to holding up under enterprise load.',
+    body: 'I review it for reliability, cost and security, and give you a written report on what to change first. A good fit when a pilot works in a demo but not in production.',
     cta: 'Request an audit',
   },
   {
+    title: 'Change models without losing quality',
+    body: 'Move between LLM providers or model sizes to control cost, with tests that show the quality of the answers held.',
+    cta: 'Plan a migration',
+  },
+  {
     title: 'Advise your leadership team',
-    body: 'For CTOs and engineering leaders adopting enterprise AI: architecture reviews, team guidance and a roadmap that is grounded in production and makes sense to a board.',
+    body: 'For CTOs, founders and engineering leaders adopting enterprise AI: architecture reviews, team guidance and a roadmap that is grounded in production and makes sense to a board.',
     cta: 'Start a conversation',
   },
 ]
@@ -20,7 +25,7 @@ export default function Services() {
   return (
     <section id="services" className="section">
       <div className="wrap">
-        <h2 className="display">Three ways to work with me</h2>
+        <h2 className="display">Four ways to work with me</h2>
         <div className="services__list">
           {services.map((s) => (
             <article key={s.title} className="service">

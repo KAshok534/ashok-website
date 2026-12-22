@@ -1,3 +1,4 @@
+import { SITE } from '@/lib/site'
 import './globals.css'
 import { Archivo } from 'next/font/google'
 import Navbar from '@/components/Navbar'
@@ -20,8 +21,7 @@ export const metadata = {
     default: 'Ashok Kumar Kunchala — Technology Leader & Enterprise AI Architect',
     template: '%s | Ashok Kumar Kunchala',
   },
-  description:
-    'Ashok Kumar Kunchala is a Technology Leader and Enterprise AI Architect with 13+ years experience. Head of Technology at Anvesa. Expert in RAG, Agentic AI, Azure OpenAI, and enterprise cloud-native systems. Serving 15+ clients across US, India, Australia.',
+  description: SITE.description,
   keywords: [
     'Ashok Kumar Kunchala',
     'Enterprise AI Architect',
@@ -45,14 +45,12 @@ export const metadata = {
     url: 'https://ashokkunchala.com',
     siteName: 'Ashok Kumar Kunchala',
     title: 'Ashok Kumar Kunchala — Technology Leader & Enterprise AI Architect',
-    description:
-      'Building production-ready AI systems for enterprise. 13+ years · 15+ global clients · Azure · LLM · Agentic AI',
+    description: SITE.description,
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Ashok Kumar Kunchala — Technology Leader & Enterprise AI Architect',
-    description:
-      'Building production-ready AI systems for enterprise. 13+ years · 15+ global clients.',
+    description: SITE.description,
   },
   robots: {
     index: true,

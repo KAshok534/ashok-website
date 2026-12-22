@@ -183,7 +183,7 @@ main { position: relative; z-index: 1; }
 }
 
 /* ─── Career: moves sideways ───────────────────────────────────────── */
-.career { height: 420vh; }
+.career { height: 640vh; }
 .career__track { display: flex; align-items: flex-start; height: 100%; width: max-content; padding: calc(var(--nav) + 7vh) var(--gutter) 0; will-change: transform; }
 .career__intro { width: min(62vw, 900px); padding-right: 8vw; }
 .job { width: min(64vw, 980px); padding-right: 9vw; }
@@ -217,10 +217,10 @@ main { position: relative; z-index: 1; }
 .work__detail { padding-top: 12vh; }
 .work__card { max-width: 660px; padding: clamp(24px, 4vw, 48px); background: rgba(7, 18, 58, 0.88); border-radius: 3px; margin-left: calc(-1 * clamp(0px, 2vw, 32px)); }
 .work__card p + p { margin-top: 1.1em; }
-.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px clamp(28px, 4vw, 60px); margin-top: 36px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px clamp(24px, 4vw, 56px); margin-top: 36px; }
 .facts dt { font-size: 0.95rem; }
-.facts dd { color: var(--paper); font-size: clamp(2rem, 3.4vw, 3.2rem); font-weight: 680; font-stretch: 118%; letter-spacing: -0.04em; line-height: 1.1; }
-.facts div { display: flex; flex-direction: column-reverse; }
+.facts dd { color: var(--paper); font-size: clamp(1.55rem, 2.6vw, 2.5rem); font-weight: 680; font-stretch: 118%; letter-spacing: -0.04em; line-height: 1.1; }
+.facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .stack { margin-top: 32px; }
 
 .skill__list { margin-top: 32px; }
@@ -237,7 +237,6 @@ main { position: relative; z-index: 1; }
   .skills .beat { padding-bottom: 15vh; }
   .skill__list { margin-top: 18px; }
   .skill__list li { padding: 3px 0; }
-  .facts { grid-template-columns: repeat(2, auto); }
 }
 
 /* ─── Services ─────────────────────────────────────────────────────── */
@@ -249,6 +248,10 @@ main { position: relative; z-index: 1; }
 .service h3 { font-size: clamp(1.7rem, 3.2vw, 3.1rem); }
 .service .textlink { display: inline-block; margin-top: 20px; }
 @media (max-width: 860px) { .service { grid-template-columns: 1fr; } }
+
+/* ─── Case studies ─────────────────────────────────────────────────── */
+.case__copy { display: grid; gap: 1.1em; }
+.case__result { color: var(--paper); font-weight: 620; font-size: 1.2rem; line-height: 1.4; }
 
 /* ─── Journal ──────────────────────────────────────────────────────── */
 .journal__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 40px; }
