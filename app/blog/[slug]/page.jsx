@@ -15,15 +15,16 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const post = getPost(params.slug)
+  const { slug } = await params
+  const post = getPost(slug)
   if (!post) return {}
 
-  const url = `${SITE_URL}/blog/${params.slug}`
+  const url = `${SITE_URL}/blog/${slug}`
   return {
     title: post.frontmatter.title,
     description: post.frontmatter.excerpt,
     keywords: post.frontmatter.tags,
-    alternates: { canonical: `/blog/${params.slug}` },
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       title: `${post.frontmatter.title} | Ashok Kumar Kunchala`,
       description: post.frontmatter.excerpt,
@@ -42,18 +43,19 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default function BlogPost({ params }) {
-  const post = getPost(params.slug)
+export default async function BlogPost({ params }) {
+  const { slug } = await params
+  const post = getPost(slug)
   if (!post) notFound()
 
   const allPosts = getPosts()
-  const relatedPosts = allPosts.filter((p) => p.slug !== params.slug).slice(0, 2)
+  const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 2)
 
-  const articleSchema = articleJsonLd(post, params.slug)
+  const articleSchema = articleJsonLd(post, slug)
   const breadcrumbSchema = breadcrumbJsonLd([
     { name: 'Home', url: SITE_URL },
     { name: 'Journal', url: `${SITE_URL}/blog` },
-    { name: post.frontmatter.title, url: `${SITE_URL}/blog/${params.slug}` },
+    { name: post.frontmatter.title, url: `${SITE_URL}/blog/${slug}` },
   ])
 
   return (
@@ -91,7 +93,7 @@ export default function BlogPost({ params }) {
           {post.frontmatter.tags?.length > 0 && (
             <span className="quiet">Filed under {post.frontmatter.tags.join(', ')}</span>
           )}
-          <ShareButtons title={post.frontmatter.title} slug={params.slug} />
+          <ShareButtons title={post.frontmatter.title} slug={slug} />
         </div>
       </article>
 

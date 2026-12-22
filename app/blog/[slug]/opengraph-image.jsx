@@ -13,7 +13,8 @@ export function generateStaticParams() {
 // Per-post share card. Renders the post title in the site palette so
 // shared links and the BlogPosting image schema get a real, on-topic image.
 export default async function PostOgImage({ params }) {
-  const post = getPost(params.slug)
+  const { slug } = await params
+  const post = getPost(slug)
   const title = post?.frontmatter?.title || 'Notes on AI & Engineering'
   const readTime = post?.frontmatter?.readTime || ''
 
