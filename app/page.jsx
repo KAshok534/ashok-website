@@ -1,3 +1,4 @@
+import World from '@/components/World'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
 import Expertise from '@/components/Expertise'
@@ -27,11 +28,12 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd()) }}
       />
+      <World />
       <Hero />
       <About />
-      <Expertise />
       <Timeline />
       <CaseStudy />
+      <Expertise />
       <Services />
       <BlogPreview posts={posts} />
       <Contact />

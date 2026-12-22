@@ -10,13 +10,12 @@ export function generateStaticParams() {
   return getPosts().map((post) => ({ slug: post.slug }))
 }
 
-// Per-post share card. Renders the post title over the editorial brand so
+// Per-post share card. Renders the post title in the site palette so
 // shared links and the BlogPosting image schema get a real, on-topic image.
 export default async function PostOgImage({ params }) {
   const post = getPost(params.slug)
   const title = post?.frontmatter?.title || 'Notes on AI & Engineering'
   const readTime = post?.frontmatter?.readTime || ''
-  const tags = post?.frontmatter?.tags?.slice(0, 4) || []
 
   return new ImageResponse(
     (
@@ -27,52 +26,23 @@ export default async function PostOgImage({ params }) {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#0e0d0b',
-          padding: '72px 80px',
-          color: '#ebe5d8',
+          background: '#07123a',
+          padding: '68px 76px',
+          color: '#eef2ff',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            fontSize: 24,
-            letterSpacing: 4,
-            textTransform: 'uppercase',
-            color: '#c9a86a',
-          }}
-        >
-          <span>§ Journal</span>
-          {readTime ? <span style={{ color: '#75716a' }}>{readTime}</span> : null}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 28, color: '#b3c0ec' }}>
+          <svg width="72" height="72" viewBox="0 0 64 64">
+            <path d="M26 8h12L20 56H6z" fill="#EEF2FF" />
+            <path d="M38 8 58 56H44L31 24z" fill="#8FA4F2" />
+            <path d="M17 36h34l3.4 9H13.6z" fill="#FFE34D" />
+          </svg>
+          <span>{readTime}</span>
         </div>
-
-        <div
-          style={{
-            display: 'flex',
-            fontSize: title.length > 60 ? 56 : 68,
-            lineHeight: 1.1,
-            fontWeight: 700,
-            maxWidth: 1000,
-          }}
-        >
+        <div style={{ display: 'flex', fontSize: title.length > 60 ? 66 : 80, lineHeight: 1.08, letterSpacing: -2, maxWidth: 1040 }}>
           {title}
         </div>
-
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            borderTop: '1px solid rgba(235,229,216,0.18)',
-            paddingTop: 28,
-            fontSize: 24,
-            color: '#75716a',
-          }}
-        >
-          <span style={{ color: '#b8b1a3' }}>Ashok Kumar Kunchala</span>
-          <span>{tags.join('  ·  ')}</span>
-        </div>
+        <div style={{ display: 'flex', fontSize: 30, color: '#b3c0ec' }}>Ashok Kumar Kunchala</div>
       </div>
     ),
     { ...size }

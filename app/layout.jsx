@@ -1,35 +1,17 @@
 import './globals.css'
-import { Fraunces, Inter_Tight, JetBrains_Mono } from 'next/font/google'
+import { Archivo } from 'next/font/google'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import ScrollProgress from '@/components/ScrollProgress'
-import CursorDot from '@/components/CursorDot'
 import MotionProvider from '@/components/MotionProvider'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
-// ─── Editorial type system ────────────────────────────────────────────
-// Fraunces  — variable display serif with optical sizing + soft axis.
-// Inter Tight — refined sans for body, tighter than the regular Inter.
-// JetBrains Mono — labels, marginalia, eyebrows.
-// Variable fonts: omit `weight` so the full axis range is loaded.
-const fraunces = Fraunces({
+// One family does everything. Its width axis separates headlines (wide)
+// from reading text (normal).
+const archivo = Archivo({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
-  variable: '--font-fraunces',
-  axes: ['SOFT', 'opsz'],
-  display: 'swap',
-})
-
-const interTight = Inter_Tight({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-archivo',
+  axes: ['wdth'],
   display: 'swap',
 })
 
@@ -86,21 +68,20 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: '#0e0d0b',
+  themeColor: '#07123a',
 }
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${interTight.variable} ${jetbrains.variable}`}
+      className={archivo.variable}
     >
       <body>
         <MotionProvider>
-          <ScrollProgress />
-          <CursorDot />
+          <a href="#main" className="skip">Skip to content</a>
           <Navbar />
-          <main>{children}</main>
+          <main id="main">{children}</main>
           <Footer />
         </MotionProvider>
         <Analytics />

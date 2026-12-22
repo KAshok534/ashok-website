@@ -19,39 +19,10 @@ export default function ShareButtons({ title, slug }) {
   }
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '24px',
-        flexWrap: 'wrap',
-      }}
-    >
-      <span
-        className="marginalia"
-        style={{ color: 'var(--slate)' }}
-      >
-        Share
-      </span>
-      <a
-        href={linkedInUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="share-link"
-      >
-        LinkedIn
-      </a>
-      <a
-        href={twitterUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="share-link"
-      >
-        X / Twitter
-      </a>
-      <button onClick={copyLink} className="share-link" style={{ background: 'transparent', border: 0, padding: 0, cursor: 'pointer' }}>
-        {copied ? 'Copied ✓' : 'Copy link'}
-      </button>
+    <div className="share">
+      <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" className="textlink">Share on LinkedIn</a>
+      <a href={twitterUrl} target="_blank" rel="noopener noreferrer" className="textlink">Share on X</a>
+      <button type="button" onClick={copyLink} className="textlink">{copied ? 'Link copied' : 'Copy link'}</button>
     </div>
   )
 }
