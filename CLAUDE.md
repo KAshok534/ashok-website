@@ -7,7 +7,7 @@ Hosted on: Vercel (deploying from GitHub)
 Repo: https://github.com/KAshok534/ashok-website
 
 ## Tech Stack
-- **Framework:** Next.js 14 (App Router)
+- **Framework:** Next.js 15 (App Router) with React 19. `params` is a promise: `const { slug } = await params`
 - **Styling:** plain CSS classes and tokens in `app/globals.css` (Tailwind is loaded, mostly for its reset)
 - **3D:** three.js, hand-written shaders, no wrapper library
 - **Animations:** Framer Motion for scroll-linked copy
@@ -142,9 +142,11 @@ buttons, italic accent words, monospace, rounded cards, glass blur.
   override there, including `visibility`.
 - Without WebGL2 the page keeps its plain background and still works.
 
-### Windows note
-`next build` and `/opengraph-image` fail locally on Windows (Next 14 font path
-bug, "Invalid URL"). Vercel builds on Linux, where it works.
+### Security updates
+- Upgraded from Next 14 in December 2026 because version 14 no longer gets security fixes.
+- `overrides` in `package.json` replaces the old `postcss` bundled with Next. Keep it until Next ships a patched copy.
+- Never run `npm audit fix --force`: it jumps major versions.
+- On Windows, run the dev server for this laptop only: `npm run dev` binds to 127.0.0.1.
 
 ## Key Decisions & Preferences
 - **No pricing on Services** — removed intentionally. CTAs go to contact form to discuss scope first
