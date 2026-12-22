@@ -1,197 +1,80 @@
 'use client'
 
-/*
- * Timeline — replaced the dual-rail card timeline with a CV-style
- * editorial register. Each entry: left rail with year, right column
- * with company / title / body. Clean. Confident. No glow dots.
- */
-
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
-const entries = [
+// 2017 onwards is one product. Only the company name around it changed.
+const jobs = [
   {
-    period: '2024 —',
-    yearStart: '2024',
-    yearEnd: 'now',
-    company: 'Anvesa',
-    location: 'Independent Entity · Hyderabad',
-    title: 'Head of Technology',
-    body: 'Leading AI innovation and enterprise product strategy for 15+ clients across the US, India, and Australia. Designing RAG pipelines, Agentic AI systems, and cloud-native architectures on Azure AKS that run in production daily.',
+    year: '2014',
+    title: 'American Express risk systems',
+    role: 'Programmer Analyst, then Associate, at Cognizant',
+    body: 'Finished first in an academy batch of about 1,000. Worked on the Global Decision Engine, a risk platform used across the US, EMEA and APAC, and carried my part of its move from mainframe to .NET single-handedly.',
   },
   {
-    period: '2017 — 2024',
-    yearStart: '2017',
-    yearEnd: '2024',
-    company: 'Aureus Tech Systems',
-    location: '→ Happiest Minds (acquisition)',
-    title: 'Senior Software Engineer → Head of Technology',
-    body: 'Joined as founding engineer on what became Anvesa. Built the platform from scratch across the full stack. Grew into leading the entire engineering function — architecture, R&D, QA, and production support. Led platform through the Aureus → Happiest Minds acquisition.',
+    year: '2017',
+    title: 'Founding engineer on Anvesa',
+    role: 'Senior Software Engineer at Aureus Tech Systems',
+    body: 'Went from a blank page through beta to the first paying customers. Built core modules across .NET, Angular, SQL Server and Azure, and started the machine learning research.',
   },
   {
-    period: '2014 — 2017',
-    yearStart: '2014',
-    yearEnd: '2017',
-    company: 'Cognizant Technology Solutions',
-    location: 'American Express · Global Decision Engine',
-    title: 'Programmer Analyst → Associate',
-    body: 'Started career as Batch Topper at Cognizant\'s Learning Academy. Worked on the American Express Global Decision Engine — led Mainframe-to-.NET migration delivering change requests across US, EMEA, APAC and other global markets. Awarded for delivery quality.',
+    year: '2019',
+    title: 'Two halves, one product',
+    role: 'Technical Lead at Aureus Tech Systems',
+    body: 'Brought document processing and document review together into a single product on Azure. Set the coding standards, code reviews and delivery pipelines, and guided R&D in search and deep learning.',
+  },
+  {
+    year: '2020',
+    title: 'One team, 15+ clients',
+    role: 'Manager, Product Engineering, at Aureus Tech Systems',
+    body: 'Hired, coached and led engineering, QA, design, data science and support as one team. Scaled the platform to 15+ enterprise clients, cut its Azure bill by over 80%, and led it through the acquisition by Happiest Minds.',
+  },
+  {
+    year: '2024',
+    title: 'Anvesa, a company of its own',
+    role: 'Head of Technology',
+    body: 'I own technology end to end, from architecture and R&D to budget and vendors, and shape strategy at board level. Led the move from classic machine learning to retrieval and AI agents in live enterprise use.',
   },
 ]
 
-const stagger = { visible: { transition: { staggerChildren: 0.10 } } }
-const rise = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.2, 0.8, 0.2, 1] } },
-}
-
+// Vertical scroll drives the track sideways, over a river of pages.
 export default function Timeline() {
-  const registerRef = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: registerRef,
-    offset: ['start 0.75', 'end 0.4'],
-  })
-  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1])
+  const ref = useRef(null)
+  const track = useRef(null)
+  const [distance, setDistance] = useState(0)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const x = useTransform(scrollYProgress, [0.04, 0.94], [0, -distance])
+
+  useEffect(() => {
+    const measure = () =>
+      setDistance(Math.max(0, track.current.scrollWidth - document.documentElement.clientWidth))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(track.current)
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [])
 
   return (
-    <section
-      id="timeline"
-      style={{
-        background: 'var(--ink-warm)',
-        padding: 'var(--section-y) var(--section-x)',
-      }}
-    >
-      <motion.div
-        variants={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
-        style={{ maxWidth: '1240px', margin: '0 auto' }}
-      >
-        <motion.div variants={rise} style={{ marginBottom: '56px' }}>
-          <div className="eyebrow" style={{ marginBottom: '14px' }}>§ 03 — Career register</div>
-          <h2
-            style={{
-              fontSize: 'clamp(2.2rem, 5vw, 3.6rem)',
-              fontWeight: 300,
-              letterSpacing: '-0.025em',
-              lineHeight: 1.05,
-              maxWidth: '20ch',
-              fontVariationSettings: '"opsz" 144, "SOFT" 30',
-            }}
-          >
-            Thirteen years.{' '}
-            <span style={{ fontStyle: 'italic', color: 'var(--gold)', fontVariationSettings: '"opsz" 144, "SOFT" 100' }}>
-              One direction.
-            </span>
-          </h2>
-        </motion.div>
-
-        <hr className="rule" style={{ marginBottom: '32px' }} />
-
-        {/* CV register */}
-        <div ref={registerRef} style={{ position: 'relative' }}>
-          <motion.div
-            aria-hidden
-            className="cv-spine"
-            style={{
-              position: 'absolute',
-              left: '-28px',
-              top: 0,
-              bottom: 0,
-              width: '1px',
-              background: 'var(--gold)',
-              transformOrigin: 'top center',
-              scaleY: lineScale,
-            }}
-          />
-          {entries.map((entry, i) => (
-            <motion.article
-              key={entry.company}
-              variants={rise}
-              className="cv-row"
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '180px 1fr',
-                gap: '48px',
-                padding: '40px 0',
-                borderBottom: '1px solid var(--rule)',
-              }}
-            >
-              {/* Year rail */}
-              <div className="cv-year">
-                <div className="marginalia" style={{ marginBottom: '8px', color: 'var(--slate)' }}>
-                  Period
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--display)',
-                    fontSize: '1.6rem',
-                    fontWeight: 300,
-                    color: 'var(--bone)',
-                    lineHeight: 1.1,
-                    fontVariationSettings: '"opsz" 96',
-                    letterSpacing: '-0.02em',
-                  }}
-                >
-                  {entry.yearStart}
-                  <span style={{ color: 'var(--whisper)', margin: '0 8px' }}>—</span>
-                  <span style={{ fontStyle: entry.yearEnd === 'now' ? 'italic' : 'normal', color: entry.yearEnd === 'now' ? 'var(--gold)' : 'var(--bone)' }}>
-                    {entry.yearEnd}
-                  </span>
-                </div>
-              </div>
-
-              {/* Body */}
-              <div>
-                <h3
-                  style={{
-                    fontFamily: 'var(--display)',
-                    fontSize: 'clamp(1.5rem, 3vw, 2.1rem)',
-                    fontWeight: 400,
-                    color: 'var(--bone)',
-                    lineHeight: 1.15,
-                    marginBottom: '6px',
-                    fontVariationSettings: '"opsz" 96',
-                    letterSpacing: '-0.02em',
-                  }}
-                >
-                  {entry.company}
-                </h3>
-                <p
-                  className="marginalia"
-                  style={{ color: 'var(--slate)', marginBottom: '12px' }}
-                >
-                  {entry.location}
-                </p>
-                <p
-                  style={{
-                    fontFamily: 'var(--display)',
-                    fontStyle: 'italic',
-                    fontSize: '1.05rem',
-                    color: 'var(--gold)',
-                    marginBottom: '20px',
-                    fontVariationSettings: '"opsz" 36, "SOFT" 100',
-                  }}
-                >
-                  {entry.title}
-                </p>
-                <p
-                  style={{
-                    color: 'var(--bone-muted)',
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    maxWidth: '64ch',
-                  }}
-                >
-                  {entry.body}
-                </p>
-              </div>
-            </motion.article>
+    <section id="timeline" ref={ref} className="stage career">
+      <div className="stage__view">
+        <motion.div ref={track} className="career__track" style={{ x }}>
+          <div className="career__intro">
+            <h2 className="display">Thirteen years, one direction.</h2>
+          </div>
+          {jobs.map((job) => (
+            <article key={job.year} className="job">
+              <span className="job__year">{job.year}</span>
+              <h3>{job.title}</h3>
+              <p className="job__role">{job.role}</p>
+              <p className="job__body">{job.body}</p>
+            </article>
           ))}
-        </div>
-      </motion.div>
-
+        </motion.div>
+      </div>
     </section>
   )
 }

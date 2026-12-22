@@ -8,8 +8,9 @@ Repo: https://github.com/KAshok534/ashok-website
 
 ## Tech Stack
 - **Framework:** Next.js 14 (App Router)
-- **Styling:** Tailwind CSS + inline styles
-- **Animations:** Framer Motion
+- **Styling:** plain CSS classes and tokens in `app/globals.css` (Tailwind is loaded, mostly for its reset)
+- **3D:** three.js, hand-written shaders, no wrapper library
+- **Animations:** Framer Motion for scroll-linked copy
 - **Blog:** MDX with gray-matter + next-mdx-remote
 - **Forms:** Formspree (form ID: xlgonjal)
 - **Hosting:** Vercel (free tier)
@@ -25,9 +26,20 @@ Repo: https://github.com/KAshok534/ashok-website
 - **Clients:** 15+ enterprise clients across US, India, Australia
 
 ### Career
-- **2014–2017:** Cognizant Technology Solutions — Batch Topper, worked on American Express Global Decision Engine (Mainframe to .NET migration), awarded for delivery quality
-- **2017–2024:** Aureus Tech Systems — joined as Senior Software Engineer, built Anvesa from zero, grew to Head of Technology. Led through Aureus → Happiest Minds acquisition
-- **2024–Present:** Anvesa (Independent Entity) — Head of Technology, board-level contributor
+Anvesa has been one product since 2017. Only the company name around it changed,
+so tell it as one story. Use years, not months.
+- **2014–2017:** Cognizant, on American Express's Global Decision Engine (risk platform). First in an academy batch of about 1,000
+- **2017–2019:** Aureus Tech Systems, Senior Software Engineer: founding engineer on Anvesa
+- **2019–2020:** Technical Lead (start date approximate)
+- **2020–2024:** Manager, Product Engineering. Led the platform through the acquisition by Happiest Minds
+- **2024–Present:** Anvesa as its own company, Head of Technology, board-level contributor
+
+### Content rules from Ashok
+- Position him as a technology leader and product architect, not a developer
+- Never name Anvesa's clients or share case details, code or screenshots
+- Say "up to 70%" less review time, always with "up to". Never use the old 50% figure
+- Show him drafts, publish only after he approves
+- Add nothing about certifications or search and indexing results until he confirms the wording
 
 ### Tech Stack / Expertise
 Azure AKS, .NET Core, Angular, RAG Architecture, Agentic AI, LLM, Azure OpenAI, Docker, Kubernetes, Bicep IaC, SQL Server, Cloud-Native Architecture, Product Engineering, Engineering Leadership
@@ -54,25 +66,25 @@ ashok-website/
 │   ├── feed.xml/route.js     # RSS 2.0 feed for the Journal
 │   └── globals.css           # CSS variables, prose styles
 ├── components/
-│   ├── Navbar.jsx            # Fixed nav — cross-page anchor scrolling + scroll-spy active link
-│   ├── Hero.jsx              # Typographic hero (warm aurora bg, no canvas) — parallax glow, magnetic CTA, count-up stats
-│   ├── About.jsx             # Photo (objectPosition: center 23%) + bio — curtain-reveal portrait
-│   ├── Expertise.jsx         # 3-column skill grid
-│   ├── Timeline.jsx          # CV-style career register — scroll-linked growing spine
-│   ├── CaseStudy.jsx         # Anvesa case study card — count-up client stat
-│   ├── Services.jsx          # 3 service rows — NO pricing shown — hover sweep + numeral scale
-│   ├── BlogPreview.jsx       # Latest 3 posts preview on homepage
-│   ├── Contact.jsx           # Formspree form + contact info — magnetic submit, animated checkmark
-│   ├── Footer.jsx            # Footer with links
-│   ├── ShareButtons.jsx      # Client component for blog post sharing
-│   ├── ScrollProgress.jsx    # Fixed top hairline, fills with scroll position (see Motion System)
-│   ├── CursorDot.jsx         # Custom cursor ring, desktop fine-pointer only (see Motion System)
-│   ├── MagneticButton.jsx    # Wrapper: button drifts toward cursor on hover (see Motion System)
-│   ├── CountUp.jsx           # Animates a stat's numeric part into view (see Motion System)
-│   └── MotionProvider.jsx    # Global Framer Motion config — reduced-motion gate (see Motion System)
+│   ├── World.jsx             # Mounts the fixed 3D canvas (home page only)
+│   ├── Beat.jsx              # One screen of copy inside a pinned stage
+│   ├── Hero.jsx              # Name parts as the camera flies through the pages
+│   ├── About.jsx             # Statement, bio, photo (objectPosition: center 23%)
+│   ├── Timeline.jsx          # Career: vertical scroll moves it sideways
+│   ├── CaseStudy.jsx         # Anvesa: pile, scan and mark, connect, then facts
+│   ├── Expertise.jsx         # Three skill areas, one 3D structure each
+│   ├── Cases.jsx             # Two case studies in general terms
+│   ├── Services.jsx          # Four services. NO pricing shown
+│   ├── BlogPreview.jsx       # Latest posts on the home page
+│   ├── PostCard.jsx          # Shared post row (home + journal)
+│   ├── Contact.jsx           # Formspree form drawn as a sheet of paper
+│   ├── Navbar.jsx, Footer.jsx, Logo.jsx, ShareButtons.jsx, MotionProvider.jsx
 ├── posts/                    # MDX blog posts
 │   └── rag-in-production.mdx
 ├── lib/
+│   ├── world/formations.js   # Where every page sits in each chapter
+│   ├── world/createWorld.js  # Storyboard, camera, render loop
+│   ├── world/shaders.js      # Page, link and glow shaders
 │   ├── posts.js              # getPosts() and getPost(slug) helpers
 │   ├── site.js               # Single source of truth: person/site facts
 │   ├── seo.js                # JSON-LD builders (Person/WebSite/FAQ/Article…)
@@ -84,177 +96,65 @@ ashok-website/
 └── CLAUDE.md                 # This file
 ```
 
-## Design System — "Editorial Executive"
-Redesigned 2026 to escape the generic "AI-startup dark + cyan" look.
-Direction: warm-ink editorial — think *Aeon* magazine or a senior partner's
-profile at a top consulting firm, in dark mode. Numbered sections, hairline
-rules, asymmetric grids, marginalia.
+## Design System: "Marked documents"
+Rebuilt December 2026. Ashok found the earlier "Editorial Executive" look (serif,
+gold, numbered sections) dated and asked for a cinematic, scroll-driven site.
 
-### Palette (CSS variables, see `app/globals.css`)
+**The idea:** thousands of loose documents become answers, which is what Anvesa
+does. One 3D world of pages runs behind the whole home page, and scrolling
+sorts it, chapter by chapter.
+
+### Palette (tokens in `app/globals.css`, repeated as vec3 in `lib/world/shaders.js`)
 ```
---ink:        #0e0d0b   /* page bg — warm, not blue-black */
---ink-deep:   #08080a   /* footer */
---ink-warm:   #14110d   /* alt section bg */
---rule:       rgba(235,229,216,0.10)  /* hairlines */
---rule-strong:rgba(235,229,216,0.22)
-
---bone:       #ebe5d8   /* primary text — warm off-white */
---bone-muted: #b8b1a3   /* secondary text */
---slate:      #75716a   /* tertiary / captions */
---whisper:    #4a4742   /* very low contrast */
-
---gold:       #c9a86a   /* SOLE accent — replaces cyan */
---oxblood:    #8b3a3a   /* used very sparingly */
+--night  #07123a  ground      --paper  #eef2ff  main text
+--deep   #040b26  footer      --mist   #b3c0ec  secondary text
+--panel  #0d1c52  raised      --link   #8fa4f2  quiet blue
+--marker #ffe34d  the ONLY accent: a reviewer's highlighter
 ```
-**Never use cyan. Never use #29b6f6. Gold is the only accent.**
+Yellow means "this matters": the main button, the current section, marked
+pages, one marked phrase. Do not use it as decoration.
 
-### Typography (loaded via `next/font/google` in `app/layout.jsx`)
-```
---display: Fraunces (variable serif, opsz + SOFT axes)
---body:    Inter Tight (refined sans)
---mono:    JetBrains Mono
-```
-Headings use Fraunces with `font-variation-settings: "opsz" 144, "SOFT" 30`.
-Pull-quotes use the italic with `"SOFT" 100`.
+### Type
+One family, Archivo, with its width axis: wide (`font-stretch: 118-125%`) for
+headlines, normal for reading.
 
-### Editorial primitives (defined in `globals.css`)
-- `.eyebrow` — § marker, mono caps in gold
-- `.lede` — large italic Fraunces opening paragraph
-- `.marginalia` — small mono caption text
-- `.editorial-link` — hairline-underlined link, reveals on hover
-- `.btn-primary` — bordered (not filled), letterspacing animates on hover
-- `.btn-ghost` — text-only secondary action
-- `.rule` — 1px hairline divider
+### Avoid
+Small caps labels above headings, "§ 01" numbering, middle dots, arrows on
+buttons, italic accent words, monospace, rounded cards, glass blur.
 
-### Layout rhythm
-```
---section-y: clamp(96px, 12vw, 160px)
---section-x: clamp(20px, 5vw, 64px)
---measure:   65ch  (ideal text column)
-```
-Max content width: 1240px. Sections numbered §01, §02, §03 …
+## 3D world and scroll
+- `World.jsx` loads `createWorld.js` after the page is readable.
+- The **storyboard** in `createWorld.js` ties a formation and camera to the
+  measured position of each section, so changing text length is safe. Section
+  ids (`about`, `timeline`, `work`, `work-detail`, `expertise`, `cases`,
+  `contact`) are required: if one is missing, the scene stays on chapter one.
+- Formations blend in order (0 to 7). To add a chapter, add it in
+  `formations.js` in story order and give it key frames.
+- `Beat` ranges in `CaseStudy.jsx` and `Expertise.jsx` must match the storyboard.
+- Never drive per-frame values through React state.
+- **Speed:** 2600 pages on desktop, 1100 on phones; sharpness drops by itself on
+  slow devices. Do not use `discard` in the page shader or `backdrop-filter`
+  over the canvas: both are expensive on integrated graphics.
+- Measure speed in real Chrome on a production build. The in-app browser pane
+  throttles and reports far lower numbers.
+- **Reduced motion:** one still, dim frame, and pinned sections become an
+  ordinary page (bottom of `globals.css`). Any scroll-linked style needs an
+  override there, including `visibility`.
+- Without WebGL2 the page keeps its plain background and still works.
 
-### Atmosphere
-- Body has a 4.5%-opacity SVG noise overlay (paper grain) via `body::before`
-- No gradients, no glows, no rounded cards
-- Hairline borders (top/bottom only) replace boxed cards
-- Motion is restrained: one staggered reveal per section, no scroll fades on every block
-
-## Motion & Animation System
-Added 2026 on top of the Editorial Executive redesign, at Ashok's request for a
-"complete animated look." Read this whole section before touching any
-`motion.*` component, adding a new animated element, or wiring a new page —
-it explains *why* things are built this way, not just what's there, so you
-don't accidentally reintroduce a bug we already fixed once.
-
-### Guiding rule
-Motion here is a **signal, not decoration**. Every animation either (a) tells
-the reader where they are (scroll progress, active nav, growing timeline
-spine), (b) rewards an interaction (magnetic buttons, hover sweeps, the
-checkmark on form success), or (c) reveals content with intent (curtain-wipe
-portrait, staggered section entrances). If you're adding motion that isn't
-doing one of those three jobs, don't add it — re-read `--domain ux` guidance
-in the `ui-ux-pro-max` skill (animate 1–2 key elements per view, max) before
-you do.
-
-### Global infrastructure (`app/layout.jsx`)
-```
-<MotionProvider>       ← wraps everything in <MotionConfig reducedMotion="user">
-  <ScrollProgress />   ← fixed 2px gold hairline at the very top, fills with scroll
-  <CursorDot />        ← desktop-only cursor ring, expands over links/buttons
-  <Navbar />
-  <main>{children}</main>
-  <Footer />
-</MotionProvider>
-```
-- **`MotionProvider.jsx`** is a thin client-component wrapper around Framer
-  Motion's `<MotionConfig reducedMotion="user">`. This is what makes almost
-  every `motion.*` element on the site — `variants`, `whileHover`,
-  `whileInView`, `animate` — automatically collapse to instant/no-op when the
-  OS has "reduce motion" turned on. **You get this for free.** You do not need
-  to sprinkle `useReducedMotion()` checks into every new component that uses
-  declarative Framer Motion props.
-- **The one thing `MotionConfig` does NOT cover:** imperative
-  `animate()` calls, `setInterval`/`requestAnimationFrame` loops, plain CSS
-  `@keyframes`/`transition`, and manual `mousemove` listeners. Those are not
-  "Framer Motion components," so the global gate can't reach them. That's why:
-  - `CountUp.jsx` explicitly checks `useReducedMotion()` itself before firing
-    its imperative count animation.
-  - `CursorDot.jsx` explicitly checks
-    `matchMedia('(prefers-reduced-motion: reduce)')` before even mounting.
-  - `globals.css` has its own `@media (prefers-reduced-motion: reduce)` block
-    (bottom of the file) that kills CSS animations/transitions and hides
-    `.cursor-dot` / `.scroll-progress` as a hard backstop.
-  **Rule of thumb: if you write `animate(...)` or a raw `addEventListener`
-  instead of a `motion.*` prop, you own the reduced-motion check yourself.**
-
-### Reusable primitives (`components/`)
-- **`MagneticButton.jsx`** — wrap any button/link to make it drift a few
-  pixels toward the cursor on hover, spring back on leave. Used on Hero's
-  primary CTA and the Contact submit button. Usage:
-  ```jsx
-  <MagneticButton>
-    <button className="btn-primary">...</button>
-  </MagneticButton>
-  ```
-  Pass `pull={0}` to neutralize it (e.g. while a button is disabled/sending —
-  see `Contact.jsx`). Don't wrap `.btn-ghost` secondary actions in it; the
-  magnetic pull is reserved for the one primary action per view, matching the
-  "one primary CTA per screen" rule.
-- **`CountUp.jsx`** — animates the leading digits of a stat string
-  (`"13+"`, `"15+"`, `"03"`) from zero once it scrolls into view, preserving
-  suffix and leading zeros. Usage: `<CountUp value="15+" delay={0.3} />`.
-  It has its own `useInView` + `useReducedMotion` guard — don't wrap it in
-  extra scroll-detection logic.
-- **`ScrollProgress.jsx`** / **`CursorDot.jsx`** — singletons, mounted once in
-  `layout.jsx`. Don't re-mount them per-page or per-section.
-
-### Per-section patterns (the vocabulary to reuse, not reinvent)
-| Effect | Where it lives | How it's built |
-|---|---|---|
-| Staggered section entrance | every section | `variants={stagger}` + `variants={rise}` per child, `whileInView="visible"`, `viewport={{ once: true, margin: '-80px' }}` — this was the *original* pattern from the editorial redesign; keep using it for any new section |
-| Scroll-linked parallax | `Hero.jsx` (background glow, content fade), `About.jsx` (portrait) | `useScroll({ target: ref, offset: [...] })` → `useTransform(scrollYProgress, [0,1], [...])` fed into a `motion.div`'s `style` prop. **The `target` ref's element must have `position: relative/absolute/fixed` set, or Framer Motion logs a console warning and the offsets can be wrong.** |
-| Growing/filling line | `ScrollProgress.jsx` (page-wide), `Timeline.jsx` (`.cv-spine`, per-section) | same `useScroll`/`useTransform` pattern, feeding `scaleX`/`scaleY` with a fixed `transformOrigin` |
-| Curtain / wipe reveal | `About.jsx` portrait | `variants` animating `clipPath: 'inset(...)'` from fully-clipped to open, triggered by the same `whileInView` used for the stagger — not a separate CSS keyframe |
-| Active-state indicator that slides | `Navbar.jsx` | `layoutId="nav-active-underline"` on a `motion.span`, rendered conditionally per active link — Framer Motion animates it between positions automatically when the active link changes (IntersectionObserver-driven scroll-spy) |
-| Hover micro-interactions (numeral scale, row wash) | `Services.jsx` | plain CSS `:hover` on a class (`.service-row:hover .service-num`), **not** Framer `whileHover` — kept consistent with the pre-existing `.expertise-skill:hover` / `.toc-row:hover` pattern already in `globals.css`. Use CSS hover for simple color/scale/background changes; reach for Framer only when you need scroll-linking, shared-layout animation, or spring physics on a value CSS can't drive |
-
-### Timing & easing tokens (don't invent new ones)
-- Entrance easing: `[0.2, 0.8, 0.2, 1]` (ease-out, matches `editorial-rise` keyframe)
-- Rule/line-draw easing: `[0.7, 0, 0.3, 1]` (matches `hairline-draw` keyframe)
-- Stagger children: `0.08–0.10s` between items
-- Section entrance duration: `0.85–0.9s`; micro-interactions (hover, focus): `220–260ms`
-- These are already the values used throughout `Hero.jsx`/`About.jsx`/etc. from
-  the original redesign — the motion additions in this pass matched them
-  rather than introducing a second rhythm.
-
-### Known gotchas
-- The `useScroll({ target })` console warning ("container has a non-static
-  position") can appear transiently on first hydration even when the target
-  element's inline `position` style is correct — it's been observed once and
-  didn't reproduce on reload. If you see it recur consistently after an edit,
-  check the target ref's element actually has `position` set before
-  suspecting Framer Motion itself.
-- The in-editor Browser preview's screenshot tool has, in at least one
-  session, timed out on *every* page including plain static sites unrelated
-  to this repo — treat that as a tool/environment issue, not a signal that an
-  animation is broken. Verify with `npm run build`, console logs, and
-  `get_page_text`/`read_page` first; only chase animation bugs in the browser
-  once you've ruled out the tool itself being stuck.
-- `mix-blend-mode: difference` (used on `.cursor-dot`) is one of the more
-  GPU-expensive CSS properties. It's scoped to a 22px fixed element so it's
-  fine in production, but if you're ever debugging perf/paint issues in dev
-  tools, don't be surprised if it shows up.
+### Windows note
+`next build` and `/opengraph-image` fail locally on Windows (Next 14 font path
+bug, "Invalid URL"). Vercel builds on Linux, where it works.
 
 ## Key Decisions & Preferences
 - **No pricing on Services** — removed intentionally. CTAs go to contact form to discuss scope first
 - **Nav anchor links** — work from any page (uses Next.js router to navigate to `/#section` when not on homepage)
-- **Profile photo** — `objectPosition: 'center 23%'`, slight grayscale + reduced saturation for editorial feel (tuned by Ashok)
+- **Profile photo** — `objectPosition: 'center 23%'` (tuned by Ashok), natural colour. Never AI-animate or alter it
 - **Contact form** — Formspree ID `xlgonjal`, wired in `components/Contact.jsx`
 - **No TypeScript** — plain JavaScript throughout
 - **No external CMS** — blog posts are local MDX files in `/posts/`
-- **No component libraries** — explicitly NOT using shadcn/ui, 21st.dev, etc. Hand-built so it doesn't look generic. When Ashok asked for a "complete animated look," we deliberately did **not** pull in 21st.dev components for this reason — instead we expanded the existing hand-built Framer Motion layer (see Motion & Animation System above). If a future request pushes toward a component library again, flag the conflict with this line before proceeding.
-- **Favicon** — SVG monogram at `app/icon.svg` and `app/apple-icon.svg` (italic "ak" in Fraunces, gold on ink)
+- **No component libraries** — hand-built, so it doesn't look generic. three.js is used directly for the 3D world. If a request pushes toward a component library, flag this line first
+- **Logo / favicon** — an A made of two pages with a highlighter crossbar: `components/Logo.jsx`, `app/icon.svg`, `app/apple-icon.svg`
 
 ## SEO & Machine Discoverability
 Goal: rank top-5 on Google for the (generic) name "Ashok Kumar Kunchala" and
@@ -270,8 +170,8 @@ make his facts trivially extractable by AI assistants and scrapers.
 - **Canonicals:** every route sets `alternates.canonical` (relative paths
   resolve against `metadataBase`). Don't duplicate URLs.
 - **OG images:** generated via `next/og` `ImageResponse` (file-convention
-  `opengraph-image.jsx`), NOT the portrait photo. 1200×630, on-brand
-  ink+gold. Don't add explicit `openGraph.images` in metadata — the file
+  `opengraph-image.jsx`), NOT the portrait photo. 1200×630, in the
+  site palette. Don't add explicit `openGraph.images` in metadata — the file
   convention wires og:image + twitter:image automatically.
 - **robots.txt** (`app/robots.js`) explicitly allows the major AI crawlers
   (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot, …).
@@ -293,7 +193,7 @@ tags: ["AI", "Azure", "RAG"]
 
 ## Local Development
 ```bash
-cd C:/Users/Ashok/Downloads/ashok-website
+cd C:/Users/Ashok/source/repos/ashok-website
 npm run dev
 # Open http://localhost:3000
 ```
